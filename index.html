@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="MILON HOSTING — Telegram, Messenger ও WhatsApp bot সহজে run করুন। Author: 𝕸𝖎𝖑𝖔𝖓 (MD Milon Sarkar)">
+<meta name="theme-color" content="#050505">
+<title>MILON HOSTING — Bot Run</title>
+<link rel="stylesheet" href="assets/panel.css?v=20261222-pro1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<div id="confirm-overlay" class="modal-overlay hidden">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 id="confirm-title">নিশ্চিত করুন</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="btn ghost" type="button">না, থাক</button>
+      <button id="confirm-ok" class="btn stop" type="button">হ্যাঁ, করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="phone">
+<header class="top">
+  <div class="brand"><span class="logo">☁️</span><strong><span class="brand-red">MILON</span> HOSTING</strong></div>
+  <div class="top-actions">
+    <span class="moon" aria-hidden="true">🌙</span>
+    <button id="header-logout" class="btn logout-top logout-btn hidden" type="button">↩ Logout</button>
+  </div>
+</header>
+
+<div id="user-chip" class="user-chip hidden"></div>
+
+<main>
+  <!-- ধাপ ১: Login -->
+  <section id="login-card" class="card login-card">
+    <div class="gh-ring" aria-hidden="true"><span class="gh-cat">🐱</span></div>
+    <h1>GitHub কানেক্ট করুন</h1>
+    <!-- দুইভাবেই login: ১) Connect with GitHub (Authorize) — ছোট OAuth
+         helper server (Render) দিয়ে, token বানাতে হয় না।
+         ২) Token দিয়ে — নিচে token বসিয়ে Connect।
+         দুটোতেই একবার login করলে এই device-এ মনে থাকে। -->
+    <button id="oauth-btn" class="btn connect-github big" type="button">
+      <svg class="gh-logo" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      Connect with GitHub</button>
+    <div class="steps">
+      <p><span class="step-ico">1️⃣</span> <strong>Connect with GitHub</strong> বাটনে চাপুন।</p>
+      <p><span class="step-ico">2️⃣</span> GitHub-এ <strong>Authorize</strong> চাপুন — token বানাতে হবে না।</p>
+      <p><span class="step-ico">3️⃣</span> নিজে নিজে এখানে ফিরে login হয়ে যাবে — <strong>একবারই</strong>, এরপর এই device-এ মনে থাকবে।</p>
+    </div>
+    <p class="muted small center">— অথবা token দিয়ে login করুন —
+      <a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=MILON%20HOSTING">Token বানান</a></p>
+    <label class="sr-only" for="token">GitHub Token</label>
+    <span class="row token-row">
+      <span class="token-ico" aria-hidden="true">🐙</span>
+      <input id="token" type="password" placeholder="ghp_.... token বসাও" autocomplete="off">
+      <button id="toggle-token" class="btn ghost eye" type="button" aria-label="Token দেখুন/লুকান">👁</button>
+    </span>
+    <button id="login-btn" class="btn connect big">🔗 Connect GitHub <span aria-hidden="true">›</span></button>
+    <p class="muted small center">Token বানানোর সময় <code>repo</code> ও <code>workflow</code> permission দিন।
+      Admin approve করে থাকলে সরাসরি bot run করতে পারবেন।
+      <strong>একবার token দিলেই এই device-এ login মনে থাকবে</strong> — বারবার দিতে হবে না।
+      Token শুধু এই device-এর browser-এ save থাকে; মুছতে চাইলে Logout করুন।</p>
+    <p id="login-msg" class="msg hidden"></p>
+    <div class="mascot" aria-hidden="true">
+      <span class="robot">🤖</span>
+      <span class="mascot-text">Connect<br>Your GitHub<br>with <em>Milon Bot</em></span>
+    </div>
+  </section>
+
+  <!-- Approval নেই -->
+  <section id="pending-card" class="card hidden">
+    <h2>⏳ Admin approval লাগবে</h2>
+    <p id="pending-text" class="muted"></p>
+    <a id="request-link" class="btn connect big" target="_blank" rel="noopener">📩 Admin-এর কাছে Request পাঠান</a>
+    <p class="muted small">Request পাঠানোর পর admin approve করলে এই page আবার খুলুন — login মনে থাকবে, token আবার দিতে হবে না।</p>
+    <button class="btn ghost big logout-btn">↩ Logout</button>
+  </section>
+
+  <!-- মূল panel -->
+  <section id="panel" class="hidden">
+    <!-- Multi-bot: এক GitHub account-এর ৩-৪টা repo/bot একসাথে -->
+    <div class="card" id="bots-card">
+      <h2>🤖 আমার Bot গুলো</h2>
+      <p class="muted small">একই GitHub account-এর সব bot (Telegram / Messenger / WhatsApp) এখানে যোগ করুন —
+        এক panel থেকেই সবগুলো একসাথে চালাতে পারবেন। সর্বোচ্চ ১০টা bot।</p>
+      <div class="row wrap">
+        <button id="run-all-btn" class="btn start" type="button">▶ সব চালু করুন</button>
+        <button id="stop-all-btn" class="btn stop" type="button">⏹ সব বন্ধ করুন</button>
+      </div>
+      <div id="bot-list" class="bot-list"></div>
+      <p id="bot-list-empty" class="muted small">এখনো কোনো bot যোগ করা হয়নি। নিচে repo বেছে যোগ করুন।</p>
+      <h3>➕ নতুন Bot যোগ করুন</h3>
+      <label for="bot-name-input">Bot-এর নাম</label>
+      <input id="bot-name-input" placeholder="যেমন: আমার Telegram Bot">
+      <label for="bot-repo-select">Repo</label>
+      <select id="bot-repo-select" aria-label="Bot-এর repo বেছে নিন"><option value="">Repo load হচ্ছে...</option></select>
+      <label for="bot-type-select">Bot-এর ধরন</label>
+      <select id="bot-type-select" aria-label="Bot-এর ধরন বেছে নিন">
+        <option value="telegram">✈️ Telegram</option>
+        <option value="messenger">💬 Messenger</option>
+        <option value="whatsapp">🟢 WhatsApp</option>
+        <option value="other">🤖 অন্যান্য</option>
+      </select>
+      <button id="add-bot-btn" class="btn connect big" type="button">➕ Bot যোগ করুন</button>
+    </div>
+
+    <div class="card">
+      <h2>📁 Repo সিলেক্ট করুন</h2>
+      <input id="repo-search" placeholder="🔍 Repo খুঁজুন..." aria-label="Repo খুঁজুন">
+      <select id="repo-select" size="1" aria-label="Repo বেছে নিন"><option value="">Repo load হচ্ছে...</option></select>
+      <p class="muted small">Fork করা Telegram/Messenger bot repo-টাই বেছে নিন।</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">GitHub</span><span class="stat-value green">✔</span></div>
+      <div class="stat"><span class="stat-label">Repos 📁</span><span class="stat-value" id="stat-repos">–</span></div>
+      <div class="stat running"><span class="stat-label">Running</span><span class="stat-value green"><span id="stat-running">0</span> ▶</span></div>
+      <div class="stat"><span class="stat-label">Total Runs 📊</span><span class="stat-value" id="stat-runs">–</span></div>
+    </div>
+
+    <div class="card">
+      <h2>২️⃣ Setup ঠিক আছে কিনা দেখুন</h2>
+      <ul id="setup-list" class="setup-list">
+        <li>আগে repo বেছে নিন</li>
+      </ul>
+      <div class="row wrap">
+        <button id="setup-btn" class="btn primary" disabled>🛠️ Workflow Setup করুন</button>
+        <a id="secrets-link" class="btn ghost hidden" target="_blank" rel="noopener">🔑 GitHub Secrets-এ যান</a>
+      </div>
+      <p class="muted small">
+        Telegram bot হলে secret-এর নাম <code>BOT_TOKEN</code>, Messenger/cookie bot হলে
+        <code>APPSTATE</code> — GitHub repo-র Settings → Secrets and variables → Actions-এ বসাতে হয়।
+        একবার বসালেই হবে, প্রতিবার লাগবে না।
+      </p>
+    </div>
+
+    <div class="card bot-card">
+      <div class="bot-head">
+        <span class="bot-avatar" aria-hidden="true">🤖</span>
+        <div class="bot-meta">
+          <strong class="bot-name">Milon Bot</strong>
+          <span id="bot-repo-name" class="muted small">Repo বেছে নিন</span>
+          <p id="bot-status" class="status-text">Repo বেছে নিন</p>
+          <span class="muted small">⏱ Uptime: <span id="bot-uptime">0h 0m</span></span>
+        </div>
+      </div>
+      <div class="run-row">
+        <button id="run-btn" class="btn start huge" disabled aria-label="Bot চালু করুন">▶ RUN</button>
+        <button id="stop-btn" class="btn stop huge" disabled aria-label="Bot বন্ধ করুন">⏹ STOP</button>
+        <button id="restart-btn" class="btn restart huge" disabled aria-label="Bot restart করুন">🔄 RESTART</button>
+      </div>
+      <p class="muted small">Bot প্রায় ৫ ঘণ্টা ৪০ মিনিট চলার পর নিজেই নতুন run শুরু করে দেবে,
+        তাই বারবার এসে run করতে হবে না। মাঝে কয়েক সেকেন্ডের বিরতি হতে পারে।</p>
+      <div class="logs-bar">
+        <span aria-hidden="true">📄</span>
+        <a id="logs-link" class="logs-link hidden" target="_blank" rel="noopener">Logs দেখুন</a>
+        <span id="logs-empty" class="muted small">No logs</span>
+        <button id="refresh-btn" class="btn ghost small-btn">🔄 Status দেখুন</button>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div id="admin-card" class="card hidden">
+      <h2>👑 Admin Panel — Request Approve/Reject</h2>
+      <p class="muted small">নতুন request এলে এখানে দেখাবে। Approve চাপলেই সেই user bot run করতে পারবে।</p>
+      <h3>⏳ Pending Request <span id="admin-pending-count" class="pending-badge">0</span></h3>
+      <button id="admin-refresh" class="btn ghost">🔄 Request দেখুন</button>
+      <div id="admin-requests"></div>
+      <h3>📊 সব User ও Bot-এর হিসাব</h3>
+      <div id="admin-stats" class="muted small">Load হচ্ছে...</div>
+      <h3>✅ Approved User</h3>
+      <div id="admin-approved" class="muted small"></div>
+    </div>
+  </section>
+
+  <footer class="footer">⭐ Powered by <strong>MILON HOSTING</strong> ⭐
+    <div class="muted small">Author: <strong>𝕸𝖎𝖑𝖔𝖓</strong> (MD Milon Sarkar) · BD BOT TEAM · v2.1</div>
+    <div class="muted small">Bot চলে আপনার নিজের GitHub Actions-এ, website সবসময় online</div>
+  </footer>
+</main>
+</div>
+<script src="assets/panel.js?v=20261222-pro1"></script>
+</body>
+</html>

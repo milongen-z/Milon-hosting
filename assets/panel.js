@@ -2,7 +2,7 @@
 /* MILON HOSTING — GitHub Run Website (GitHub Pages edition)
  * Website: GitHub Pages (always on). Bots: GitHub Actions in the user's
  * own fork, with handover (a new run starts before the old one times out).
- * Admin control: approved.json in milontgbot/BD-BOT-TEAM — only admins can
+ * Admin control: approved.json in milongen-z/Milon-hosting — only admins can
  * change it (their token writes it), everyone else can only read it.
  * Login দুইভাবে: ১) "Connect with GitHub" Authorize — ছোট OAuth helper
  * server (oauth-server/, Render free) code বদলে token আনে, fragment দিয়ে
@@ -11,7 +11,7 @@
  * Multi-bot: one GitHub account, many repos/bots (Telegram/Messenger/
  * WhatsApp/অন্যান্য) run side by side from this one panel; the bot list is
  * kept in localStorage per GitHub username. */
-const ADMIN_REPO = 'milontgbot/BD-BOT-TEAM';
+const ADMIN_REPO = 'milongen-z/Milon-hosting';
 // OAuth helper server-এর URL (Render-এ deploy করার পর এখানে বসবে,
 // যেমন 'https://milon-oauth.onrender.com')। খালি থাকলে Authorize বাটন
 // বাংলায় জানাবে setup বাকি, token login তখনও চলবে।
